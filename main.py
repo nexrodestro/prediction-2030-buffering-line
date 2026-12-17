@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Write one funny, realistic, wholesome 2030 prediction to /output/entry.txt."""
+from pathlib import Path
+
+LINE = 'In 2030, kids will ask what "buffering" meant, and parents will freeze mid-sentence to show them.'
+
+
+def main() -> None:
+    assert 1 <= len(LINE) <= 160
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
